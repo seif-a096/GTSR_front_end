@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="h-blur" x="-20%" y="-10%" width="140%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6.5 0.4" />
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#111111" />
+  <g filter="url(#h-blur)">
+    <polygon
+      points="34,52 222,52 128,216"
+      fill="#1f1f1f"
+      stroke="#e5e5e5"
+      stroke-width="16"
+      stroke-linejoin="round"
+    />
+    <polygon
+      points="66,72 190,72 128,180"
+      fill="#0a0a0a"
+    />
+  </g>
+</svg>

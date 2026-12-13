@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--wb-canvas);
+  --color-surface: var(--wb-surface);
+  --color-surface-elevated: var(--wb-surface-elevated);
+  --color-surface-subtle: var(--wb-surface-subtle);
+  --color-border-hairline: var(--wb-border);
+  --color-border-strong: var(--wb-border-strong);
+  --color-ink-primary: var(--wb-ink-primary);
+  --color-ink-secondary: var(--wb-ink-secondary);
+  --color-ink-muted: var(--wb-ink-muted);
+  --color-bar-track: var(--wb-bar-track);
+  --color-bar-fill: var(--wb-bar-fill);
+}
+
+:root {
+  --wb-canvas: #fafafa;
+  --wb-surface: #ffffff;
+  --wb-surface-elevated: #fafafa;
+  --wb-surface-subtle: #f2f2f2;
+  --wb-border: #e5e5e5;
+  --wb-border-strong: #a3a3a3;
+  --wb-ink-primary: #0a0a0a;
+  --wb-ink-secondary: #525252;
+  --wb-ink-muted: #737373;
+  --wb-bar-track: #e5e5e5;
+  --wb-bar-fill: #0a0a0a;
+  color-scheme: light;
+}
+
+html.dark {
+  --wb-canvas: #000000;
+  --wb-surface: #0a0a0a;
+  --wb-surface-elevated: #111111;
+  --wb-surface-subtle: #1f1f1f;
+  --wb-border: #262626;
+  --wb-border-strong: #525252;
+  --wb-ink-primary: #ffffff;
+  --wb-ink-secondary: #a3a3a3;
+  --wb-ink-muted: #737373;
+  --wb-bar-track: #1f1f1f;
+  --wb-bar-fill: #fafafa;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--wb-border);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--wb-canvas);
+    color: var(--wb-ink-primary);
+  }
+}

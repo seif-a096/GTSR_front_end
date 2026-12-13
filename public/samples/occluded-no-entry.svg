@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" fill="#141414" />
+  <circle cx="128" cy="128" r="96" fill="#262626" stroke="#fafafa" stroke-width="10" />
+  <rect x="64" y="110" width="128" height="36" rx="2" fill="#fafafa" />
+  <!-- Partial occlusion obstacle -->
+  <polygon points="140,18 256,82 256,256 98,256" fill="#080808" />
+  <line x1="140" y1="18" x2="98" y2="256" stroke="#262626" stroke-width="2" />
+</svg>
