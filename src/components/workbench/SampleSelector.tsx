@@ -40,8 +40,8 @@ export function SampleSelector({
                 'transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-ink-primary',
                 'disabled:cursor-not-allowed disabled:opacity-60',
                 isSelected
-                  ? 'border-ink-primary bg-surface-subtle'
-                  : 'border-border-hairline bg-surface hover:border-border-strong',
+                  ? 'border-ink-primary bg-surface-subtle/90 backdrop-blur-[3px]'
+                  : 'border-border-hairline bg-surface/88 backdrop-blur-[3px] hover:border-border-strong',
               )}
             >
               <div className="h-11 w-11 shrink-0 overflow-hidden border border-border-hairline bg-canvas rounded-[2px]">

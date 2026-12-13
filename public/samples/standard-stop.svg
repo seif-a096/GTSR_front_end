@@ -1,25 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <rect width="256" height="256" fill="#141414" />
+  <defs>
+    <linearGradient id="sky-day" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="stop-red" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="55%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </linearGradient>
+    <linearGradient id="stop-sheen" x1="0%" y1="0%" x2="70%" y2="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" fill="url(#sky-day)" />
+  <rect x="122" y="218" width="12" height="38" fill="#64748b" />
+
+  <!-- Aluminum outer rim -->
   <polygon
-    points="84,26 172,26 230,84 230,172 172,230 84,230 26,172 26,84"
-    fill="#262626"
-    stroke="#fafafa"
-    stroke-width="8"
+    points="84,24 172,24 232,84 232,172 172,232 84,232 24,172 24,84"
+    fill="#cbd5e1"
   />
+  <!-- Retroreflective white border -->
+  <polygon
+    points="86,29 170,29 227,86 227,170 170,227 86,227 29,170 29,86"
+    fill="#ffffff"
+  />
+  <!-- Signal-red face -->
   <polygon
     points="90,38 166,38 218,90 218,166 166,218 90,218 38,166 38,90"
-    fill="none"
-    stroke="#a3a3a3"
-    stroke-width="2"
+    fill="url(#stop-red)"
   />
   <text
     x="128"
     y="146"
     text-anchor="middle"
     fill="#ffffff"
-    font-family="Inter, Arial, sans-serif"
-    font-weight="700"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-weight="800"
     font-size="52"
-    letter-spacing="4"
+    letter-spacing="3"
   >STOP</text>
+  <!-- Subtle daylight sheen -->
+  <polygon
+    points="90,38 166,38 202,74 48,144 38,134 38,90"
+    fill="url(#stop-sheen)"
+  />
 </svg>

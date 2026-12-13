@@ -1,16 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { LazyMotion, domAnimation } from 'motion/react';
+import { AmbientDotMatrix } from './components/workbench/AmbientDotMatrix';
 import { HeaderBar } from './components/workbench/HeaderBar';
 import { ImageDropzone } from './components/workbench/ImageDropzone';
 import { SampleSelector } from './components/workbench/SampleSelector';
 import { PredictionPanel } from './components/workbench/PredictionPanel';
 import { ConfidenceBars } from './components/workbench/ConfidenceBars';
 import { AttentionViewer } from './components/workbench/AttentionViewer';
+import { SoundPermissionModal } from './components/workbench/SoundPermissionModal';
 import { SAMPLE_CASES } from './data/samples';
 import { useInference } from './hooks/useInference';
+import { playLampClickSound, unlockLampAudio } from './lib/lampSound';
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [showSoundModal, setShowSoundModal] = useState(true);
   const {
     status,
     previewUrl,
@@ -36,20 +41,52 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
+  const handleEnableSound = useCallback(async () => {
+    await unlockLampAudio();
+    setSoundEnabled(true);
+    setShowSoundModal(false);
+    playLampClickSound(theme);
+  }, [theme]);
+
+  const handleDismissSoundModal = useCallback(() => {
+    setSoundEnabled(false);
+    setShowSoundModal(false);
+  }, []);
+
+  const handleToggleSound = useCallback(async () => {
+    if (soundEnabled) {
+      setSoundEnabled(false);
+      return;
+    }
+    await unlockLampAudio();
+    setSoundEnabled(true);
+    playLampClickSound(theme);
+  }, [soundEnabled, theme]);
+
   const isBusy = status === 'uploading' || status === 'predicting';
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="min-h-screen bg-canvas text-ink-primary">
+      <div className="relative min-h-screen bg-canvas text-ink-primary">
+        <AmbientDotMatrix theme={theme} isScanning={isBusy} />
+
         <HeaderBar
           theme={theme}
           onToggleTheme={toggleTheme}
+          soundEnabled={soundEnabled}
+          onToggleSound={() => void handleToggleSound()}
           source={result?.source}
           hasImage={Boolean(previewUrl)}
           onReset={reset}
         />
 
-        <main className="mx-auto max-w-[1280px] p-6 lg:p-8">
+        <SoundPermissionModal
+          open={showSoundModal}
+          onEnable={() => void handleEnableSound()}
+          onDismiss={handleDismissSoundModal}
+        />
+
+        <main className="relative z-10 mx-auto max-w-[1280px] p-6 lg:p-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
             <div className="flex flex-col gap-6">
               <ImageDropzone

@@ -99,7 +99,7 @@ export function AttentionViewer({
   return (
     <section
       aria-label="Visual inspection"
-      className="border border-border-hairline bg-surface p-5 rounded-[3px]"
+      className="border border-border-hairline bg-surface/88 p-5 backdrop-blur-[3px] rounded-[3px]"
     >
       <div className="mb-4 flex items-center justify-between border-b border-border-hairline pb-3">
         <h2 className="text-xs font-medium text-ink-secondary">

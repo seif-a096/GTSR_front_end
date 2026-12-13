@@ -97,7 +97,7 @@ export function ImageDropzone({
           handleFiles(event.dataTransfer.files);
         }}
         className={cn(
-          'relative flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border bg-surface rounded-[3px]',
+          'relative flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center overflow-hidden border bg-surface/88 backdrop-blur-[3px] rounded-[3px]',
           'transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-ink-primary',
           isDragging
             ? 'border-ink-primary bg-surface-subtle'

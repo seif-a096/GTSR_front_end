@@ -3,19 +3,27 @@
     <filter id="h-blur" x="-20%" y="-10%" width="140%" height="120%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="6.5 0.4" />
     </filter>
+    <linearGradient id="yield-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
   </defs>
-  <rect width="256" height="256" fill="#111111" />
+
+  <rect width="256" height="256" fill="#1e293b" />
   <g filter="url(#h-blur)">
+    <rect x="122" y="198" width="12" height="58" fill="#64748b" />
+    <!-- Outer red Yield border -->
     <polygon
       points="34,52 222,52 128,216"
-      fill="#1f1f1f"
-      stroke="#e5e5e5"
-      stroke-width="16"
+      fill="#ffffff"
+      stroke="url(#yield-red)"
+      stroke-width="24"
       stroke-linejoin="round"
     />
+    <!-- Inner reflective white triangle -->
     <polygon
       points="66,72 190,72 128,180"
-      fill="#0a0a0a"
+      fill="#f8fafc"
     />
   </g>
 </svg>
