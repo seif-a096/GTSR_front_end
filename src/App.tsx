@@ -8,6 +8,7 @@ import { PredictionPanel } from './components/workbench/PredictionPanel';
 import { ConfidenceBars } from './components/workbench/ConfidenceBars';
 import { AttentionViewer } from './components/workbench/AttentionViewer';
 import { SoundPermissionModal } from './components/workbench/SoundPermissionModal';
+import { SupportedClassesBanner } from './components/workbench/SupportedClassesBanner';
 import { SAMPLE_CASES } from './data/samples';
 import { useInference } from './hooks/useInference';
 import { playLampClickSound, unlockLampAudio } from './lib/lampSound';
@@ -87,6 +88,10 @@ export function App() {
         />
 
         <main className="relative z-10 mx-auto max-w-[1280px] p-6 lg:p-8">
+          <SupportedClassesBanner
+            activeClassId={result?.topPrediction.classId}
+          />
+
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
             <div className="flex flex-col gap-6">
               <ImageDropzone
@@ -119,7 +124,7 @@ export function App() {
 
               <AttentionViewer
                 previewUrl={previewUrl}
-                gradCamDataUrl={result?.gradCamDataUrl}
+                stagesTriggered={result?.stagesTriggered}
               />
             </div>
           </div>

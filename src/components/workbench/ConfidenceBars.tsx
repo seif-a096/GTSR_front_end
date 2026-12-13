@@ -23,7 +23,7 @@ export function ConfidenceBars({ predictions }: ConfidenceBarsProps) {
           Top-3 confidence
         </h2>
         <span className="font-mono text-[11px] tabular-nums text-ink-muted">
-          softmax %
+          ensemble prob %
         </span>
       </div>
 

@@ -36,7 +36,7 @@ export function HeaderBar({
               Traffic Sign Classification Model
             </h1>
             <span className="hidden font-mono text-xs tabular-nums text-ink-muted sm:inline">
-              GTSRB-43
+              7-Class Classical CV
             </span>
           </div>
         </div>

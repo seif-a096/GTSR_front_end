@@ -1,109 +1,49 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { m, useReducedMotion } from 'motion/react';
+import { Check, Minus } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import type { InspectionMode } from '../../types/inference';
 
 interface AttentionViewerProps {
   previewUrl: string | null;
-  gradCamDataUrl?: string;
+  stagesTriggered?: Record<string, boolean>;
 }
 
 const TABS: Array<{ id: InspectionMode; label: string }> = [
   { id: 'original', label: 'Original' },
-  { id: 'gradcam', label: 'Grad-CAM' },
+  { id: 'pipeline', label: '8-Stage Trace' },
 ];
 
-async function generateMonochromeAttentionUrl(src: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const size = 256;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        reject(new Error('Canvas unavailable'));
-        return;
-      }
-
-      ctx.drawImage(img, 0, 0, size, size);
-      const imageData = ctx.getImageData(0, 0, size, size);
-      const data = imageData.data;
-
-      // Compute local luminance contrast weighted toward sign center
-      const out = ctx.createImageData(size, size);
-      for (let y = 0; y < size; y++) {
-        for (let x = 0; x < size; x++) {
-          const idx = (y * size + x) * 4;
-          const lum =
-            0.299 * data[idx] +
-            0.587 * data[idx + 1] +
-            0.114 * data[idx + 2];
-
-          const dx = (x - size / 2) / (size / 2);
-          const dy = (y - size / 2) / (size / 2);
-          const radial = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
-          const intensity = Math.min(255, Math.round((lum * 0.55 + radial * 180)));
-
-          out.data[idx] = intensity;
-          out.data[idx + 1] = intensity;
-          out.data[idx + 2] = intensity;
-          out.data[idx + 3] = Math.round(intensity * 0.78);
-        }
-      }
-
-      ctx.clearRect(0, 0, size, size);
-      ctx.putImageData(out, 0, 0);
-      resolve(canvas.toDataURL('image/png'));
-    };
-    img.onerror = () => reject(new Error('Failed to load image for Grad-CAM'));
-    img.src = src;
-  });
-}
+const STAGE_DESCRIPTIONS: Array<{ key: string; label: string; detail: string }> = [
+  { key: 'glare', label: '1. Specular Glare', detail: 'Bright haze & flare suppression' },
+  { key: 'occlusion', label: '2. Dark Occluder', detail: 'Shadow & polygon recovery' },
+  { key: 'rain', label: '3. Rain Streaks', detail: 'Directional streak inpainting' },
+  { key: 'white_balance', label: '4. White Balance', detail: 'Illuminant colour cast correction' },
+  { key: 'gamma', label: '5. Gamma / Exposure', detail: 'Low-light luminance lift' },
+  { key: 'contrast', label: '6. CLAHE Contrast', detail: 'Local histogram equalization' },
+  { key: 'sharpen', label: '7. Edge Sharpen', detail: 'Blur & digit contour recovery' },
+  { key: 'resize', label: '8. Letterbox 64×64', detail: 'Aspect-preserving normalization' },
+];
 
 export function AttentionViewer({
   previewUrl,
-  gradCamDataUrl,
+  stagesTriggered,
 }: AttentionViewerProps) {
   const [mode, setMode] = useState<InspectionMode>('original');
-  const [fallbackCamUrl, setFallbackCamUrl] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    let active = true;
-    if (!previewUrl || gradCamDataUrl) {
-      setFallbackCamUrl(null);
-      return;
-    }
-
-    generateMonochromeAttentionUrl(previewUrl)
-      .then((url) => {
-        if (active) {
-          setFallbackCamUrl(url);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setFallbackCamUrl(null);
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [previewUrl, gradCamDataUrl]);
-
-  const activeOverlayUrl = gradCamDataUrl ?? fallbackCamUrl;
+  const triggeredCount = stagesTriggered
+    ? Object.values(stagesTriggered).filter(Boolean).length
+    : 0;
 
   return (
     <section
-      aria-label="Visual inspection"
+      aria-label="Visual and pipeline inspection"
       className="border border-border-hairline bg-surface/88 p-5 backdrop-blur-[3px] rounded-[3px]"
     >
       <div className="mb-4 flex items-center justify-between border-b border-border-hairline pb-3">
         <h2 className="text-xs font-medium text-ink-secondary">
-          Spatial inspection
+          Restoration &amp; inspection
         </h2>
 
         <div
@@ -145,7 +85,11 @@ export function AttentionViewer({
         </div>
       </div>
 
-      {previewUrl ? (
+      {!previewUrl ? (
+        <div className="flex aspect-[16/10] w-full items-center justify-center border border-border-hairline bg-surface-elevated text-xs text-ink-muted rounded-[2px]">
+          No frame loaded
+        </div>
+      ) : mode === 'original' ? (
         <div className="flex flex-col gap-3">
           <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-border-hairline bg-canvas rounded-[2px]">
             <img
@@ -153,46 +97,73 @@ export function AttentionViewer({
               alt="Input traffic sign"
               className="h-full w-full object-contain p-4"
             />
-
-            <AnimatePresence>
-              {mode === 'gradcam' && activeOverlayUrl ? (
-                <m.img
-                  key="gradcam-layer"
-                  src={activeOverlayUrl}
-                  alt="Monochrome Grad-CAM spatial attention map"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.85 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-contain p-4 mix-blend-screen dark:mix-blend-screen"
-                />
-              ) : null}
-            </AnimatePresence>
           </div>
-
           <div className="flex items-center justify-between font-mono text-[11px] tabular-nums text-ink-muted">
-            <span>
-              {mode === 'original'
-                ? 'view: raw preprocessed input'
-                : 'view: monochrome Grad-CAM activation'}
-            </span>
-            {mode === 'gradcam' ? (
-              <div className="flex items-center gap-2">
-                <span>0.0</span>
-                <div className="flex h-2 w-20 overflow-hidden border border-border-hairline rounded-[1px]">
-                  <span className="h-full flex-1 bg-[#111111]" />
-                  <span className="h-full flex-1 bg-[#525252]" />
-                  <span className="h-full flex-1 bg-[#a3a3a3]" />
-                  <span className="h-full flex-1 bg-[#ffffff]" />
-                </div>
-                <span>1.0</span>
-              </div>
+            <span>view: preprocessed cropped input</span>
+            {stagesTriggered ? (
+              <span>{triggeredCount}/8 stages fired</span>
             ) : null}
           </div>
         </div>
       ) : (
-        <div className="flex aspect-[16/10] w-full items-center justify-center border border-border-hairline bg-surface-elevated text-xs text-ink-muted rounded-[2px]">
-          No frame loaded
+        <div className="flex flex-col gap-3">
+          {stagesTriggered ? (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {STAGE_DESCRIPTIONS.map((stage) => {
+                const fired = Boolean(stagesTriggered[stage.key]);
+                return (
+                  <div
+                    key={stage.key}
+                    className={cn(
+                      'flex items-center justify-between border px-3 py-2 rounded-[2px]',
+                      fired
+                        ? 'border-ink-primary bg-surface-subtle'
+                        : 'border-border-hairline bg-surface-elevated/60 opacity-75',
+                    )}
+                  >
+                    <div className="min-w-0 pr-2">
+                      <div className="truncate text-xs font-medium text-ink-primary">
+                        {stage.label}
+                      </div>
+                      <div className="truncate text-[11px] text-ink-muted">
+                        {stage.detail}
+                      </div>
+                    </div>
+                    <span
+                      className={cn(
+                        'inline-flex shrink-0 items-center gap-1 border px-1.5 py-0.5 font-mono text-[10px] rounded-[2px]',
+                        fired
+                          ? 'border-ink-primary bg-ink-primary text-canvas'
+                          : 'border-border-hairline bg-surface text-ink-muted',
+                      )}
+                    >
+                      {fired ? (
+                        <>
+                          <Check className="h-3 w-3" aria-hidden="true" />
+                          <span>fired</span>
+                        </>
+                      ) : (
+                        <>
+                          <Minus className="h-3 w-3" aria-hidden="true" />
+                          <span>skip</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex aspect-[16/10] w-full items-center justify-center border border-border-hairline bg-surface-elevated text-xs text-ink-muted rounded-[2px]">
+              Run inference to inspect the 8-stage SignCleaningPipeline trace
+            </div>
+          )}
+          <div className="flex items-center justify-between font-mono text-[11px] tabular-nums text-ink-muted">
+            <span>view: 8-stage physics-ordered restoration trace</span>
+            {stagesTriggered ? (
+              <span>{triggeredCount}/8 active</span>
+            ) : null}
+          </div>
         </div>
       )}
     </section>

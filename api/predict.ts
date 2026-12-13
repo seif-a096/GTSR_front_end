@@ -17,6 +17,27 @@ function readRawBody(req: VercelRequest): Promise<Buffer> {
   });
 }
 
+const DEFAULT_INFERENCE_URL =
+  'https://classicalcvsigndetection-production.up.railway.app/predict?include_trace=true&include_probabilities=true';
+
+function resolveInferenceUrl(raw?: string): string {
+  const base = raw?.trim();
+  if (!base) {
+    return DEFAULT_INFERENCE_URL;
+  }
+  const url = new URL(base);
+  if (!url.pathname || url.pathname === '/') {
+    url.pathname = '/predict';
+  }
+  if (!url.searchParams.has('include_trace')) {
+    url.searchParams.set('include_trace', 'true');
+  }
+  if (!url.searchParams.has('include_probabilities')) {
+    url.searchParams.set('include_probabilities', 'true');
+  }
+  return url.toString();
+}
+
 export default async function handler(
   req: VercelRequest,
   res: VercelResponse,
@@ -27,13 +48,15 @@ export default async function handler(
     return;
   }
 
-  const inferenceUrl = process.env.INFERENCE_API_URL?.trim();
-  const inferenceKey = process.env.INFERENCE_API_KEY?.trim();
+  const inferenceUrl = resolveInferenceUrl(process.env.INFERENCE_API_URL);
+  const inferenceKey = (
+    process.env.INFERENCE_API_KEY || process.env.API_KEY
+  )?.trim();
 
-  if (!inferenceUrl || !inferenceKey) {
+  if (!inferenceKey) {
     res.status(500).json({
       error:
-        'Server configuration missing INFERENCE_API_URL or INFERENCE_API_KEY.',
+        'Server configuration missing API_KEY (or INFERENCE_API_KEY).',
     });
     return;
   }

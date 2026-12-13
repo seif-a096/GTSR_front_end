@@ -188,6 +188,9 @@ export function ImageDropzone({
                 Ctrl+V
               </kbd>
             </p>
+            <p className="mt-1 border border-border-hairline bg-surface-elevated/80 px-2.5 py-1 font-mono text-[10px] text-ink-secondary rounded-[2px]">
+              Crop tightly around a single sign — model expects cropped inputs
+            </p>
           </div>
         )}
       </div>

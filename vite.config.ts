@@ -164,17 +164,39 @@ function localInferenceProxyPlugin(
   };
 }
 
+const DEFAULT_INFERENCE_URL =
+  'https://classicalcvsigndetection-production.up.railway.app/predict?include_trace=true&include_probabilities=true';
+
+function resolveInferenceUrl(raw?: string): string {
+  const base = raw?.trim();
+  if (!base) {
+    return DEFAULT_INFERENCE_URL;
+  }
+  const url = new URL(base);
+  if (!url.pathname || url.pathname === '/') {
+    url.pathname = '/predict';
+  }
+  if (!url.searchParams.has('include_trace')) {
+    url.searchParams.set('include_trace', 'true');
+  }
+  if (!url.searchParams.has('include_probabilities')) {
+    url.searchParams.set('include_probabilities', 'true');
+  }
+  return url.toString();
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const inferenceUrl = resolveInferenceUrl(env.INFERENCE_API_URL);
+  const inferenceKey = (
+    env.INFERENCE_API_KEY || env.API_KEY
+  )?.trim();
 
   return {
     plugins: [
       react(),
       tailwindcss(),
-      localInferenceProxyPlugin(
-        env.INFERENCE_API_URL?.trim(),
-        env.INFERENCE_API_KEY?.trim(),
-      ),
+      localInferenceProxyPlugin(inferenceUrl, inferenceKey),
     ],
   };
 });

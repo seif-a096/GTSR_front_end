@@ -24,17 +24,19 @@ export interface ImageMetadata {
 export interface InferenceResult {
   topPrediction: PredictionItem;
   top3: PredictionItem[];
+  allProbabilities?: PredictionItem[];
+  stagesTriggered?: Record<string, boolean>;
   latencyMs: number;
-  gradCamDataUrl?: string;
+  fileName?: string;
   modelVersion?: string;
   source: 'live' | 'mock';
 }
 
 export type SampleCondition =
-  | 'Standard'
-  | 'Low-Light'
-  | 'Motion Blur'
-  | 'Partially Occluded';
+  | 'Speed Limit 20'
+  | 'Priority Sign'
+  | 'Go Straight'
+  | 'Stop Sign';
 
 export interface SampleCase {
   id: string;
@@ -46,4 +48,4 @@ export interface SampleCase {
   expectedLabel: string;
 }
 
-export type InspectionMode = 'original' | 'gradcam';
+export type InspectionMode = 'original' | 'pipeline';
