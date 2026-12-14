@@ -54,15 +54,15 @@ flowchart LR
 
 ## Supported Classes (7)
 
-| ID | Class Name | Description |
-| :- | :--- | :--- |
-| `00` | **Speed Limit 20** | Red ring, white face, `20` |
-| `01` | **Speed Limit 30** | Red ring, white face, `30` |
-| `02` | **No Heavy Trucks** | Red ring with truck pictogram |
-| `03` | **Priority at Intersection** | Red-bordered warning triangle |
-| `04` | **Go Straight** | Blue disc with white upward arrow |
-| `05` | **Stop** | Red octagon |
-| `06` | **Uneven Road** | Triangular road-surface warning |
+| ID   | Class Name                   | Description                       |
+| :--- | :--------------------------- | :-------------------------------- |
+| `00` | **Speed Limit 20**           | Red ring, white face, `20`        |
+| `01` | **Speed Limit 30**           | Red ring, white face, `30`        |
+| `02` | **No Heavy Trucks**          | Red ring with truck pictogram     |
+| `03` | **Priority at Intersection** | Red-bordered warning triangle     |
+| `04` | **Go Straight**              | Blue disc with white upward arrow |
+| `05` | **Stop**                     | Red octagon                       |
+| `06` | **Uneven Road**              | Triangular road-surface warning   |
 
 ---
 
@@ -103,18 +103,21 @@ GTSR_front_end/
 ## Local Development
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Configure environment variables:**
    Copy `.env.example` to `.env` and set `API_KEY` (must match the Railway backend's `API_KEY`):
+
    ```env
    API_KEY=your_backend_api_key
    INFERENCE_API_URL=https://classicalcvsigndetection-production.up.railway.app/predict?include_trace=true&include_probabilities=true
    ```
 
 3. **Run the dev server:**
+
    ```bash
    npm run dev
    ```
@@ -129,17 +132,3 @@ GTSR_front_end/
 Set `API_KEY` (or `INFERENCE_API_KEY`) in **Vercel Project Settings → Environment Variables**. `INFERENCE_API_URL` is optional and defaults to the Railway production `/predict` endpoint with `include_trace=true&include_probabilities=true`.
 
 ---
-
-## Author
-
-<table align="center">
-  <tr>
-    <td align="center" width="220">
-      <a href="https://github.com/seif-a096">
-        <img src="https://github.com/seif-a096.png?size=120" width="90" alt="Seif Atef"/>
-      </a><br/>
-      <b>Seif Atef</b><br/>
-      <a href="https://github.com/seif-a096">@seif-a096</a>
-    </td>
-  </tr>
-</table>

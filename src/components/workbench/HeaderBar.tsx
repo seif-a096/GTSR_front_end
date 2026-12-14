@@ -23,17 +23,17 @@ export function HeaderBar({
 }: HeaderBarProps) {
   return (
     <header className="relative z-10 border-b border-border-hairline bg-surface/85 backdrop-blur-[4px]">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-4 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <img
             src="/logo.svg"
             alt="Traffic Sign Classification Model logo"
             className="h-7 w-7 shrink-0"
           />
 
-          <div className="flex items-baseline gap-2.5">
-            <h1 className="text-sm font-medium tracking-tight text-ink-primary">
-              Traffic Sign Classification Model
+          <div className="flex min-w-0 items-baseline gap-2.5">
+            <h1 className="truncate text-sm font-medium tracking-tight text-ink-primary">
+              Traffic Sign Classification
             </h1>
             <span className="hidden font-mono text-xs tabular-nums text-ink-muted sm:inline">
               7-Class Classical CV
@@ -41,9 +41,9 @@ export function HeaderBar({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {source ? (
-            <span className="border border-border-hairline bg-surface-elevated px-2.5 py-1 font-mono text-[11px] tabular-nums text-ink-secondary rounded-[2px]">
+            <span className="hidden border border-border-hairline bg-surface-elevated px-2.5 py-1 font-mono text-[11px] tabular-nums text-ink-secondary rounded-[2px] sm:inline-block">
               {source === 'live' ? 'proxy: live' : 'proxy: local mock'}
             </span>
           ) : null}

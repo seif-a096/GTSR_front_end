@@ -56,5 +56,6 @@ html.dark {
     font-family: var(--font-sans);
     background-color: var(--wb-canvas);
     color: var(--wb-ink-primary);
+    overflow-x: hidden;
   }
 }

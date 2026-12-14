@@ -9,6 +9,7 @@ import { ConfidenceBars } from './components/workbench/ConfidenceBars';
 import { AttentionViewer } from './components/workbench/AttentionViewer';
 import { SoundPermissionModal } from './components/workbench/SoundPermissionModal';
 import { SupportedClassesBanner } from './components/workbench/SupportedClassesBanner';
+import { RepoSourceFooter } from './components/workbench/RepoSourceFooter';
 import { SAMPLE_CASES } from './data/samples';
 import { useInference } from './hooks/useInference';
 import { playLampClickSound, unlockLampAudio } from './lib/lampSound';
@@ -68,7 +69,7 @@ export function App() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="relative min-h-screen bg-canvas text-ink-primary">
+      <div className="relative min-h-screen overflow-x-hidden bg-canvas text-ink-primary">
         <AmbientDotMatrix theme={theme} isScanning={isBusy} />
 
         <HeaderBar
@@ -128,6 +129,8 @@ export function App() {
               />
             </div>
           </div>
+
+          <RepoSourceFooter />
         </main>
       </div>
     </LazyMotion>

@@ -197,14 +197,14 @@ export function ImageDropzone({
 
       {imageMeta ? (
         <div className="grid grid-cols-3 border border-border-hairline bg-surface-elevated font-mono text-[11px] tabular-nums text-ink-secondary rounded-[2px]">
-          <div className="truncate border-r border-border-hairline px-3 py-1.5" title={imageMeta.name}>
+          <div className="min-w-0 truncate border-r border-border-hairline px-2.5 py-1.5 sm:px-3" title={imageMeta.name}>
             {imageMeta.name}
           </div>
-          <div className="border-r border-border-hairline px-3 py-1.5 text-center">
+          <div className="min-w-0 truncate border-r border-border-hairline px-2 py-1.5 text-center sm:px-3">
             {imageMeta.originalWidth}&times;{imageMeta.originalHeight} &rarr;{' '}
             {imageMeta.processedWidth}&times;{imageMeta.processedHeight}
           </div>
-          <div className="px-3 py-1.5 text-right">
+          <div className="min-w-0 truncate px-2.5 py-1.5 text-right sm:px-3">
             {formatBytes(imageMeta.sizeBytes)}
           </div>
         </div>

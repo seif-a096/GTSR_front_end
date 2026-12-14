@@ -77,12 +77,12 @@ export function LampThemeSwitch({
   const activeOffset = shouldReduceMotion ? 0 : pullOffset;
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       {/* Dark / Light labels beside the lamp */}
       <div
         role="group"
         aria-label="Color theme"
-        className="flex items-center gap-1.5 border border-border-hairline bg-surface-elevated px-2.5 py-1.5 font-mono text-xs tabular-nums rounded-[3px]"
+        className="hidden items-center gap-1.5 border border-border-hairline bg-surface-elevated px-2.5 py-1.5 font-mono text-xs tabular-nums rounded-[3px] sm:flex"
       >
         <button
           type="button"
